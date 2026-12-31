@@ -63,6 +63,14 @@ test('kæden 2021–2026 balancerer, og egenkapitalen ultimo 2025 svarer til den
   const e26 = engineFor(sam, 2026, memo);
   naer(e26.get('ek.overfoert.korrektion'), 0, 'ingen egenkapitalkorrektion i 2026');
   naer(e26.get('laan.dlr.restgaeldPrimo'), 581312.81, 'restgæld primo 2026');
+  // 2026 er et helt år: boligafgift 8 × 12 × 2.000, fire DLR-terminer afstemt mod (den bidragsregulerede) betalingsplan
+  naer(e26.get('n1.boligafgift'), 192000, 'boligafgift 2026');
+  naer(e26.get('laan.dlr.ydelser'), 60696.33, 'DLR-ydelser 2026 iflg. banken');
+  naer(e26.get('laan.dlr.ydelser') - e26.get('laan.dlr.ydelserIflg'), 0, 'ydelser 2026 stemmer med betalingsplanen');
+  naer(e26.get('laan.dlr.afdrag'), 46610.76, 'afdrag 2026 iflg. planen');
+  naer(e26.get('laan.dlr.restgaeldUltimo'), 534702.05, 'restgæld ultimo 2026');
+  naer(e26.get('likvid.bank.ultimo'), 204114.30, 'bank ultimo 2026');
+  naer(e26.get('res.resultat'), 37878.51, 'resultat 2026');
 });
 
 test('boligafgift pr. år fra banken', () => {

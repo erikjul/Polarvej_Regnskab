@@ -1,15 +1,20 @@
-// Bygger js/data-historik.js ud fra bankens CSV-eksporter 2021–2025 (data/bank-eksport-ÅÅÅÅ.csv).
+// Bygger js/data-historik.js ud fra bankens CSV-eksporter 2021–2026 (data/bank-eksport-ÅÅÅÅ.csv).
 // Kørsel: node scripts/byg-historik.mjs
 import fs from 'node:fs';
 import { parseBankCsv, foreslaaKonto } from '../js/import.js';
 import { STANDARD_IMPORTREGLER } from '../js/model.js';
 
-const AAR = [2021, 2022, 2023, 2024, 2025, 2026]; // 2026: til og med 4. september 2026
+const AAR = [2021, 2022, 2023, 2024, 2025, 2026]; // alle år er hele kalenderår (2026: eksport af 31. december 2026)
 const BANK_ULTIMO_2024 = 208611.97; // iflg. årsrapport 2024 og bankafstemning 2025
 
 // Manuelle konteringer (anvendes før reglerne). match: { aar?, tekst (indeholder), beloeb? } → konto, evt. ny tekst/likvid
 const OVERRIDES = [
-  { aar: 2025, tekst: 'Aftalenr. 122473449', beloeb: -1545.12, konto: 95 },
+  // Fra 2024 opkræves grundskylden af Skatteforvaltningen (SKATTEKONTOEN, konto 90); Vejle Kommunes Betalingsservice-opkrævninger er herefter affaldsgebyr m.v. (konto 95).
+  // 2021–2023 var ejendomsskattebilletten samlet (grundskyld + renovation) og kan ikke opdeles; den står på konto 90.
+  { aar: 2024, tekst: 'VEJLE KOMMUNE', konto: 95 },
+  { aar: 2025, tekst: 'VEJLE KOMMUNE', konto: 95 },
+  { aar: 2026, tekst: 'VEJLE KOMMUNE', konto: 95 },
+  { aar: 2026, tekst: 'Kemp & Lauritzen', konto: 105, nyTekst: 'Kemp & Lauritzen A/S (el/VVS – vedligeholdelse; bilag bør vedlægges)' },
   { aar: 2025, tekst: 'Betaling', beloeb: -4683.84, konto: 50, nyTekst: 'Betaling (byggesagkyndig.nu)' },
   { aar: 2021, tekst: 'Polarvej 23', beloeb: 20000, konto: 10, nyTekst: 'Boligafgift, efterbetaling februar–november 2021 (Polarvej 23, Jørgen Pedersen)' },
   { aar: 2022, tekst: 'Polarvej 23', beloeb: -10000, konto: 300, nyTekst: 'Overført fremlejedepositum til deponeringskonto' },
@@ -55,9 +60,9 @@ for (const y of AAR) {
 ud.bankUltimo[2024] = BANK_ULTIMO_2024;
 for (const y of [2023, 2022, 2021, 2020]) ud.bankUltimo[y] = Math.round((ud.bankUltimo[y + 1] - netto[y + 1]) * 100) / 100;
 ud.bankUltimo[2025] = Math.round((BANK_ULTIMO_2024 + netto[2025]) * 100) / 100;
-ud.bankUltimo[2026] = Math.round((ud.bankUltimo[2025] + netto[2026]) * 100) / 100; // saldo pr. 4. september 2026 (foreløbig)
+ud.bankUltimo[2026] = Math.round((ud.bankUltimo[2025] + netto[2026]) * 100) / 100; // saldo pr. 31. december 2026
 
-let js = `// GENERERET af scripts/byg-historik.mjs – ret ikke i hånden.\n// Posteringer på forretningskontoen 2021–2025 fra Middelfart Sparekasses CSV-eksporter (data/bank-eksport-ÅÅÅÅ.csv), konteret efter konteringsreglerne.\n`;
+let js = `// GENERERET af scripts/byg-historik.mjs – ret ikke i hånden.\n// Posteringer på forretningskontoen 2021–2026 fra Middelfart Sparekasses CSV-eksporter (data/bank-eksport-ÅÅÅÅ.csv), konteret efter konteringsreglerne.\n`;
 js += `export const BANK_ULTIMO = ${JSON.stringify(ud.bankUltimo)};\n`;
 js += `export const UAFKLARET = ${JSON.stringify(ud.uafklaret, null, 2)};\n`;
 js += `export const POSTERINGER = {\n`;

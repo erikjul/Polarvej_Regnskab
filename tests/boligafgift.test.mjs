@@ -8,7 +8,7 @@ test('alle boligafgiftsposteringer 2021–2026 genkendes på en andel', () => {
   const ov = boligafgiftOversigt(sam, STANDARD_ANDELSHAVERE);
   assert.deepEqual(ov.uafstemt.map(p => p.dato + ' ' + p.tekst), [], 'uafstemte posteringer');
   assert.equal(ov.andele.length, 8);
-  assert.equal(ov.slut, '2026-09');
+  assert.equal(ov.slut, '2026-12');
 });
 
 test('kronologisk fyldning: efterbetaling og forudbetaling', () => {
@@ -26,7 +26,7 @@ test('kronologisk fyldning: efterbetaling og forudbetaling', () => {
   assert.equal(ov.andele[0].maaneder[1].saldo, -2000);
 });
 
-test('ingen restancer pr. september 2026; Polarvej 55 forudbetalte januar 2025 i december 2024', () => {
+test('ingen restancer pr. 31. december 2026; Polarvej 55 forudbetalte januar 2025 i december 2024', () => {
   const ov = boligafgiftOversigt(eksempelSamling(), STANDARD_ANDELSHAVERE);
   ov.andele.forEach(r => assert.equal(r.saldo, 0, r.andel.adresse));
   const h = ov.andele.find(r => r.andel.id === 'a55');
