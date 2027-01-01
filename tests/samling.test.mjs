@@ -43,3 +43,10 @@ test('migrering af v1-fil og v2-samling', () => {
   assert.deepEqual(aarListe(v2), [2025]);
   assert.equal(migrer({ noget: 1 }), null);
 });
+
+test('migrer bevarer versionsstemplet for de indbyggede data', async () => {
+  const { eksempelSamling, EKSEMPEL_VERSION } = await import('../js/eksempel.js');
+  const m = migrer(JSON.parse(JSON.stringify(eksempelSamling())));
+  assert.equal(m.eksempelVersion, EKSEMPEL_VERSION);
+  assert.equal(migrer({ version: 2, aktivAar: 2025, regnskaber: { 2025: eksempelSamling().regnskaber[2025] } }).eksempelVersion, undefined);
+});

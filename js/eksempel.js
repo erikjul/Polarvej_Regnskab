@@ -2,6 +2,7 @@
 // Tallene stammer fra foreningens kasserapport og årsrapport for 2025.
 import { tomState, STANDARD_TEKSTER } from './model.js';
 import { DLR_BETALINGSPLAN } from './data-dlr-betalingsplan.js';
+import { bidragsreguler } from './betalingsplan.js';
 import { POSTERINGER, BANK_ULTIMO } from './data-historik.js';
 import { opretNytAar } from './samling.js';
 import { STANDARD_ANDELSHAVERE } from './boligafgift.js';
@@ -146,6 +147,9 @@ export const RAPPORTERET = {
   kursvaerdi: { 2021: 846786.53, 2022: 846786.53, 2023: 846786.53, 2024: 846786.53, 2025: 846786.53 },
 };
 
+// Version af de indbyggede data; ændres, når eksempeldataene opdateres, så programmet kan tilbyde at genindlæse dem.
+export const EKSEMPEL_VERSION = '2027-01-01';
+
 export function eksempelSamling() {
   const regnskaber = {};
   for (const y of [2021, 2022, 2023, 2024, 2025]) {
@@ -182,10 +186,12 @@ export function eksempelSamling() {
   st26.posteringer = POSTERINGER[2026].map(p => ({ ...p })); // bankens posteringer for hele 2026
   st26.likvidkonti.find(k => k.id === 'bank').kontoudtog = BANK_ULTIMO[2026];
   // DLR's ydelser pr. 30/9 og 30/12 2026 (15.302,03 og 15.269,93) er 279,05 og 273,21 kr. højere end betalingsplanen fra 2017.
-  // Afdragene følger obligationsrestgælden og er uændrede, så forskellen er en bidragsregulering: renter og bidrag i planen rettes til det betalte.
+  // Forskellen er præcis 0,05 % pr. kvartal af restgælden før terminen (558.094,66 × 0,0005 = 279,05; 546.420,24 × 0,0005 = 273,21),
+  // dvs. bidragssatsen er forhøjet med 0,20 procentpoint p.a. fra terminen 1. september 2026 (bekræftet af kassereren).
+  // Afdragene følger obligationsrestgælden og er uændrede; planen reguleres fremadrettet, indtil DLR's nye plan indlæses.
   const dlr26 = st26.laan.find(l => l.id === 'dlr');
-  dlr26.betalingsplan = dlr26.betalingsplan.map(t => t.dato === '2026-09-01' ? { ...t, rente: 3627.61 } : t.dato === '2026-12-01' ? { ...t, rente: 3551.74 } : t);
-  dlr26.beskrivelse += ' Fra 3. kvartal 2026 er de betalte terminsydelser ca. 275 kr. højere pr. termin end i betalingsplanen fra 2017 (bidragsregulering, bekræftet af kassereren); renter og bidrag for 2026 er opgjort efter de faktisk betalte ydelser, mens afdragene følger planen. Betalingsplanen for 2027 og frem bør erstattes af DLR Kredits årsopgørelse/nye betalingsplan.';
+  dlr26.betalingsplan = bidragsreguler(dlr26.betalingsplan, dlr26.hovedstol, '2026-09-01', 0.002);
+  dlr26.beskrivelse += ' Fra terminen 1. september 2026 har DLR Kredit forhøjet bidragssatsen med 0,20 procentpoint p.a. (til 1,1 % p.a. af restgælden); de betalte ydelser pr. 30. september og 30. december 2026 er afstemt hertil. Betalingsplanen for 2027 og frem er reguleret med den forhøjede bidragssats, mens afdragene er uændrede; planen kontrolleres mod DLR Kredits årsopgørelse.';
   // Budget 2027 (kassererens tal): forsikringsbonus 1.000, ingen uforudsete indtægter, grundejerforening 4.000; grundskyld/affaldsgebyr fordelt som realiseret
   st26.budget = { ...regnskaber[2025].budget, 'n2.bonus': 1000, 'n2.uforudset': 0, 'n3.ejendomsskat': -48000, 'n3.renovation': -36000, 'n6.grundejer': -4000 };
   st26.egenkapitalPrimo.overfoertIflgRapport = RAPPORTERET.overfoert[2025];
@@ -196,5 +202,6 @@ export function eksempelSamling() {
   st26.ledelse.datoBilagskontrol = '2027-03-16';
   st26.ledelse.datoPaategning = '';
   samling.aktivAar = 2026;
+  samling.eksempelVersion = EKSEMPEL_VERSION;
   return samling;
 }

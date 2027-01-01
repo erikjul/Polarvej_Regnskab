@@ -3,7 +3,7 @@ import { Engine } from './engine.js';
 import { byggeRapport } from './report.js';
 import { kontroller } from './controls.js';
 import { NOTER_RESULTAT, ALLE_LINJER, alleMappings, STANDARD_KONTOPLAN, STANDARD_TEKSTER, VURDERINGSPRINCIPPER, FORDELINGSTAL, tomState, normaliser, nyId } from './model.js';
-import { eksempelPolarvej2025, eksempelSamling } from './eksempel.js';
+import { eksempelPolarvej2025, eksempelSamling, EKSEMPEL_VERSION } from './eksempel.js';
 import { fmtKr, fmtInt, fmtBy, parseTal, num } from './format.js';
 import { gemLokalt, hentLokalt, gemSomFil, laesFil } from './storage.js';
 import { nySamling, migrer, aarListe, erKoblet, engineFor, opretNytAar, PRIMO_STI } from './samling.js';
@@ -25,9 +25,26 @@ export class App {
     this.state = null;
   }
 
+  // Viser et banner, hvis de indbyggede data er nyere end den kopi, browseren har gemt (fx nye bankposteringer eller rettet betalingsplan).
+  tjekEksempelVersion(gemt) {
+    if (!gemt || gemt.eksempelVersion === EKSEMPEL_VERSION) return;
+    const r21 = (gemt.regnskaber || {})[2021];
+    const fraEksempel = gemt.eksempelVersion || (r21 && /Polarvej/i.test((r21.forening || {}).navn || ''));
+    if (!fraEksempel) return;
+    const b = document.getElementById('data-banner');
+    if (!b) return;
+    b.innerHTML = `<span><b>Programmets indbyggede data er opdateret</b> (version ${esc(EKSEMPEL_VERSION)}). Den kopi, din browser har gemt, er ældre og kan mangle posteringer eller rettelser. Indlæs de nye data, eller behold din kopi (gem den evt. som fil først).</span>
+      <button class="knap" data-action="banner-indlaes">Indlæs de nye data</button><button class="knap" data-action="banner-behold">Behold min kopi</button>`;
+    b.classList.remove('hidden');
+    b.querySelector('[data-action="banner-indlaes"]').addEventListener('click', () => { this.setSamling(eksempelSamling()); this.skjulBanner(); this.visTab(this.tab); this.toast('De indbyggede data er indlæst'); });
+    b.querySelector('[data-action="banner-behold"]').addEventListener('click', () => { this.samling.eksempelVersion = EKSEMPEL_VERSION; gemLokalt(this.samling); this.skjulBanner(); });
+  }
+  skjulBanner() { const b = document.getElementById('data-banner'); if (b) b.classList.add('hidden'); }
+
   init() {
     const gemt = migrer(hentLokalt());
     this.setSamling(gemt || eksempelSamling(), !gemt);
+    this.tjekEksempelVersion(gemt);
     document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => this.visTab(b.dataset.tab)));
     document.getElementById('aar-valg').addEventListener('change', (e) => this.skiftAar(Number(e.target.value)));
     document.getElementById('btn-nyt-aar').addEventListener('click', () => this.nytAar());
@@ -38,7 +55,7 @@ export class App {
       }
     });
     document.getElementById('btn-eksempel').addEventListener('click', () => {
-      if (confirm('Erstat alle regnskabsår i programmet med eksempeldata (Polarvej I, 2021–2025 fra bankens eksporter)?')) { this.setSamling(eksempelSamling()); this.visTab('stamdata'); }
+      if (confirm('Erstat alle regnskabsår i programmet med de indbyggede data (Polarvej I, 2021–2026 fra bankens eksporter)?')) { this.setSamling(eksempelSamling()); this.skjulBanner(); this.visTab('stamdata'); }
     });
     document.getElementById('btn-gem').addEventListener('click', () => gemSomFil(this.samling));
     document.getElementById('btn-aabn').addEventListener('click', () => document.getElementById('fil-input').click());

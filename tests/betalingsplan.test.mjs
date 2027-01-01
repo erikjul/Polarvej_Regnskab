@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseBetalingsplan, planAar, planAkk, restloebetid, sidsteTermin } from '../js/betalingsplan.js';
+import { parseBetalingsplan, planAar, planAkk, restloebetid, sidsteTermin, bidragsreguler } from '../js/betalingsplan.js';
 import { DLR_BETALINGSPLAN } from '../js/data-dlr-betalingsplan.js';
 import { Engine } from '../js/engine.js';
 import { eksempelPolarvej2025 } from '../js/eksempel.js';
@@ -59,4 +59,16 @@ test('manuel kilde bruger de indtastede tal', () => {
   const e = new Engine(s);
   naer(e.get('laan.dlr.renter'), 14641.58, 'renter manuelt felt');
   assert.ok(e.node('laan.dlr.renter').input);
+});
+
+test('bidragsregulering: +0,20 pct.point p.a. af restgælden før terminen fra 1/9 2026', () => {
+  const plan = DLR_BETALINGSPLAN.map(t => ({ ...t }));
+  const r = bidragsreguler(plan, 950000, '2026-09-01', 0.002);
+  const f = (d) => r.find(t => t.dato === d);
+  assert.equal(f('2026-06-01').rente, 3418.35, 'før reguleringen: uændret');
+  assert.equal(f('2026-09-01').rente, 3627.61, '3348,56 + 558.094,66 × 0,0005');
+  assert.equal(f('2026-12-01').rente, 3551.74, '3278,53 + 546.420,24 × 0,0005');
+  assert.equal(f('2027-03-01').rente, 3475.56, '3208,21 + 534.702,05 × 0,0005');
+  assert.equal(f('2027-03-01').afdrag, 11762.14, 'afdrag uændret');
+  assert.equal(r.length, plan.length);
 });

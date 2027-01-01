@@ -26,6 +26,21 @@ export function restloebetid(plan, aar) {
 }
 export function sorter(plan) { return (plan || []).slice().sort((a, b) => String(a.dato).localeCompare(String(b.dato))); }
 
+// Bidragsregulering: fra terminen fraDato ændres bidragssatsen med satsAarlig (fx 0.002 = +0,20 procentpoint p.a.)
+// af restgælden før terminen. Afdragene er uændrede; kun "rente og bidrag" reguleres. Bruges, når kreditforeningen
+// har ændret bidraget, indtil en ny betalingsplan/årsopgørelse indlæses.
+export function bidragsreguler(plan, hovedstol, fraDato, satsAarlig) {
+  const s = sorter(plan);
+  let rest = Number(hovedstol) || 0;
+  return s.map(t => {
+    const foer = rest;
+    rest -= Number(t.afdrag) || 0;
+    if (!(String(t.dato) >= String(fraDato))) return { ...t };
+    const terminerIAaret = s.filter(x => aarAf(x.dato) === aarAf(t.dato)).length || 4;
+    return { ...t, rente: Math.round(((Number(t.rente) || 0) + foer * satsAarlig / terminerIAaret) * 100) / 100 };
+  });
+}
+
 // Læser en betalingsplan fra tekst kopieret fra kreditforeningens låneafregning/årsopgørelse.
 // Forstår linjer/tokens som: "01.03.2025 3.763,39 11.415,15 15.178,54 615.815,76"
 // (dato, rente og bidrag, afdrag, [ydelse], [restgæld]) – også når hvert tal står på sin egen linje.

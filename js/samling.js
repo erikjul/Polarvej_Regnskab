@@ -14,6 +14,7 @@ export function migrer(data) {
   if (!data) return null;
   if (data.regnskaber && typeof data.regnskaber === 'object') {
     const s = { version: 2, aktivAar: data.aktivAar, regnskaber: {} };
+    if (data.eksempelVersion) s.eksempelVersion = String(data.eksempelVersion);
     for (const [aar, st] of Object.entries(data.regnskaber)) s.regnskaber[aar] = normaliser(st);
     if (!s.regnskaber[s.aktivAar]) s.aktivAar = Number(Object.keys(s.regnskaber)[0]);
     return s;
