@@ -11858,8 +11858,8 @@
      }
     ],
     "datoPaategning": "",
-    "datoBilagskontrol": "",
-    "datoGeneralforsamling": ""
+    "datoBilagskontrol": "2027-03-16",
+    "datoGeneralforsamling": "2027-03-16"
    },
    "tekster": {
     "paategning": "Bestyrelsen har dags dato aflagt årsrapporten for {{aar}} for {{forening.navn}}.\n\nÅrsrapporten er aflagt i overensstemmelse med årsregnskabslovens bestemmelser for regnskabsklasse A, andelsboligforeningslovens § 5, stk. 12, og § 6, stk. 2 og 8, samt foreningens vedtægter.\n\nVi anser den valgte regnskabspraksis for hensigtsmæssig, og efter vor opfattelse giver årsregnskabet et retvisende billede af andelsboligforeningens aktiver og passiver, finansielle stilling samt resultat.\n\nIngen af andelsboligforeningens aktiver er pantsat eller behæftet med ejendomsforbehold ud over de anførte, og der påhviler ikke andelsboligforeningen eventualforpligtelser, som ikke fremgår af årsregnskabet.\n\nDer er efter regnskabsårets afslutning ikke indtruffet begivenheder, der væsentligt vil kunne påvirke vurderingen af andelsboligforeningens finansielle stilling.\n\nÅrsrapporten indstilles til generalforsamlingens godkendelse.",
@@ -14060,7 +14060,7 @@
      "kurs": 98.3,
      "kursvaerdi": 0,
      "kursvaerdiTekst": "Kursen er uændret 98,30 siden udbetalingen i 2017.",
-     "beskrivelse": "Lånet er et konverterbart obligationslån (annuitetslån, 20 år, 81 kvartårlige terminer) med en nominel rente på 1,5 % p.a. og administrationsbidrag på 0,9 % p.a. af obligationsrestgælden. Obligationsserie 42.s.A 2037, fondskode DK000633801-7. Fra 3. kvartal 2026 er de betalte terminsydelser ca. 275 kr. højere pr. termin end i betalingsplanen fra 2017 (bidragsregulering); renter og bidrag for 2026 er opgjort efter de faktisk betalte ydelser, mens afdragene følger planen. Betalingsplanen for 2027 og frem bør erstattes af DLR Kredits årsopgørelse/nye betalingsplan."
+     "beskrivelse": "Lånet er et konverterbart obligationslån (annuitetslån, 20 år, 81 kvartårlige terminer) med en nominel rente på 1,5 % p.a. og administrationsbidrag på 0,9 % p.a. af obligationsrestgælden. Obligationsserie 42.s.A 2037, fondskode DK000633801-7. Fra 3. kvartal 2026 er de betalte terminsydelser ca. 275 kr. højere pr. termin end i betalingsplanen fra 2017 (bidragsregulering, bekræftet af kassereren); renter og bidrag for 2026 er opgjort efter de faktisk betalte ydelser, mens afdragene følger planen. Betalingsplanen for 2027 og frem bør erstattes af DLR Kredits årsopgørelse/nye betalingsplan."
     }
    ],
    "andenGaeld": [
