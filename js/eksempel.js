@@ -186,7 +186,8 @@ export function eksempelSamling() {
   const dlr26 = st26.laan.find(l => l.id === 'dlr');
   dlr26.betalingsplan = dlr26.betalingsplan.map(t => t.dato === '2026-09-01' ? { ...t, rente: 3627.61 } : t.dato === '2026-12-01' ? { ...t, rente: 3551.74 } : t);
   dlr26.beskrivelse += ' Fra 3. kvartal 2026 er de betalte terminsydelser ca. 275 kr. højere pr. termin end i betalingsplanen fra 2017 (bidragsregulering, bekræftet af kassereren); renter og bidrag for 2026 er opgjort efter de faktisk betalte ydelser, mens afdragene følger planen. Betalingsplanen for 2027 og frem bør erstattes af DLR Kredits årsopgørelse/nye betalingsplan.';
-  st26.budget = { ...regnskaber[2025].budget, 'n3.ejendomsskat': -48000, 'n3.renovation': -36000 }; // budget 2027: grundskyld og affaldsgebyr fordelt som i 2025–2026 (sum uændret)
+  // Budget 2027 (kassererens tal): forsikringsbonus 1.000, ingen uforudsete indtægter, grundejerforening 4.000; grundskyld/affaldsgebyr fordelt som realiseret
+  st26.budget = { ...regnskaber[2025].budget, 'n2.bonus': 1000, 'n2.uforudset': 0, 'n3.ejendomsskat': -48000, 'n3.renovation': -36000, 'n6.grundejer': -4000 };
   st26.egenkapitalPrimo.overfoertIflgRapport = RAPPORTERET.overfoert[2025];
   st26.egenkapitalPrimo.korrektionTekst = 'Egenkapitalen pr. 31. december 2025 er afstemt til bankens kontoudtog og DLR Kredits betalingsplan og svarer til den aflagte årsrapport for 2025. Sammenligningstallene for 2025 er dog korrigeret i forhold til den aflagte årsrapport: boligafgift 190.000 kr. (aflagt 192.000), renter og bidrag 14.641,58 kr. (aflagt 15.733,35), betalte afdrag 45.918,10 kr. (aflagt 60.969,09), vedligeholdelse 10.350 kr. (aflagt under diverse omkostninger) og årets resultat 50.152,68 kr. (aflagt 51.160,91). Korrektionerne påvirker ikke egenkapitalen.';
   st26.andele.senestVedtagetAar = '2026';

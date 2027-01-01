@@ -14081,7 +14081,7 @@
    },
    "budget": {
     "n1.boligafgift": 192000,
-    "n2.uforudset": 1000,
+    "n2.uforudset": 0,
     "n3.ejendomsskat": -48000,
     "n3.renovation": -36000,
     "n3.forsikring": -16000,
@@ -14090,8 +14090,9 @@
     "n5.diverse": -3400,
     "n6.honorar": -3500,
     "n6.abf": -2100,
-    "n6.grundejer": -4400,
-    "n7.renter": -16000
+    "n6.grundejer": -4000,
+    "n7.renter": -16000,
+    "n2.bonus": 1000
    },
    "sidsteAar": {
     "vis": true,
